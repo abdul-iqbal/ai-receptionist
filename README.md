@@ -1,5 +1,7 @@
 # AI Receptionist Workflow
 
+[![CI](https://github.com/abdul-iqbal/ai-receptionist/actions/workflows/ci.yml/badge.svg)](https://github.com/abdul-iqbal/ai-receptionist/actions/workflows/ci.yml)
+
 A runnable TypeScript vertical slice for the decision layer behind an AI receptionist. It validates inbound requests, detects sensitive topics, routes supported intents, qualifies sales leads, and escalates low-confidence or unsupported conversations to a person.
 
 This repository demonstrates application logic and safety boundaries. It does not claim to provide telephony, speech recognition, calendar, CRM, or production deployment infrastructure.
@@ -44,3 +46,7 @@ tests/               behavior and guardrail tests
 - Add prompt/model evaluations alongside deterministic policy tests
 - Add PII redaction, retention controls, observability, and rate limits
 - Add authenticated approval flows for high-impact actions
+
+## License and security
+
+The runnable sample code is available under the [MIT License](LICENSE). Please report suspected vulnerabilities using the [security policy](SECURITY.md).

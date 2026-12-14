@@ -17,7 +17,7 @@ This repository demonstrates application logic and safety boundaries. It does no
 
 ## Run locally
 
-Requires Node.js 20 or later.
+Requires Node.js 24 or later. CI verifies the supported Node.js 24 and 26 release lines.
 
 ```bash
 npm install

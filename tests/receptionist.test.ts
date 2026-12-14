@@ -57,5 +57,14 @@ test("escalates support and unknown intents", () => {
 test("rejects invalid input", () => {
   assert.throws(() => receptionist.handle({ message: " ", confidence: 0.9 }), /message is required/);
   assert.throws(() => receptionist.handle({ message: "book", confidence: 1.2 }), /between 0 and 1/);
+  assert.throws(() => receptionist.handle({ message: "book", confidence: Number.NaN }), /between 0 and 1/);
+  assert.throws(
+    () => receptionist.handle({ message: "book", confidence: 0.9, requestedDate: "not-a-date" }),
+    /valid date/,
+  );
+  assert.throws(
+    () => receptionist.handle({ message: "pricing", confidence: 0.9, budgetUsd: -1 }),
+    /budgetUsd/,
+  );
   assert.throws(() => new Receptionist(-0.1), /between 0 and 1/);
 });

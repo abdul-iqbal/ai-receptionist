@@ -59,8 +59,26 @@ export class Receptionist {
       throw new TypeError("message is required");
     }
 
-    if (request.confidence < 0 || request.confidence > 1) {
+    if (!Number.isFinite(request.confidence) || request.confidence < 0 || request.confidence > 1) {
       throw new RangeError("confidence must be between 0 and 1");
+    }
+
+    if (request.requestedDate !== undefined && Number.isNaN(Date.parse(request.requestedDate))) {
+      throw new TypeError("requestedDate must be a valid date");
+    }
+
+    if (
+      request.budgetUsd !== undefined &&
+      (!Number.isFinite(request.budgetUsd) || request.budgetUsd < 0)
+    ) {
+      throw new RangeError("budgetUsd must be a non-negative finite number");
+    }
+
+    if (
+      request.timelineDays !== undefined &&
+      (!Number.isFinite(request.timelineDays) || request.timelineDays < 0)
+    ) {
+      throw new RangeError("timelineDays must be a non-negative finite number");
     }
   }
 
